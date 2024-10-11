@@ -9,6 +9,7 @@ import { PackageListComponent } from './components/package-list/package-list.com
 import { PackageAddComponent } from './components/package-add/package-add.component';
 import { PackageDeleteComponent } from './components/package-delete/package-delete.component';
 import { PackageUpdateComponent } from './components/package-update/package-update.component'; // Add this import
+import { StatsComponent } from './components/stats/stats.component';
 
 export const routes: Routes = [
   { path: 'drivers', component: DriverListComponent }, // GET /
@@ -20,4 +21,6 @@ export const routes: Routes = [
   { path: 'packages/add', component: PackageAddComponent }, // GET /add
   { path: 'packages/delete', component: PackageDeleteComponent }, // GET /delete
   { path: 'packages/update', component: PackageUpdateComponent }, // New route for updating packages
+
+  {path: 'stats', component: StatsComponent}
 ];
