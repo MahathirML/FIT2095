@@ -62,6 +62,8 @@ app.get(API_PREFIX + "/packages", apiController.getPackages);
 app.delete(API_PREFIX + "/packages/delete/:packageId", apiController.deletePackage);
 app.put(API_PREFIX + "/packages/update", apiController.updatePackageDestination);
 
+app.get(API_PREFIX + "/stats", apiController.getStats);
+
 // app.get(API_PREFIX + "/stats")
 
 
