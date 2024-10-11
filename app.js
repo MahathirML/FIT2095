@@ -9,7 +9,6 @@ app.set("view engine", "html");
 app.use(express.json());
 app.listen(8080);
 
-
 ///////////////////////////////
 //// FIREBASE STARTS HERE//////
 ///////////////////////////////
@@ -31,8 +30,8 @@ app.use(express.static(path.join(__dirname, "node_modules/bootstrap/dist/css")))
 app.use(express.static(path.join(__dirname, "resources")));
 app.use(express.urlencoded({ extended: true }));
 
-// const url = "mongodb://127.0.0.1:27017/mahathirA2"; //localhost
-const url = "mongodb://10.192.0.5:27017/mahathirA2";
+const url = "mongodb://127.0.0.1:27017/mahathirA3"; //localhost
+// const url = "mongodb://10.192.0.5:27017/mahathirA2";
 
 async function connectDB(url) {
     await mongoose.connect(url);
