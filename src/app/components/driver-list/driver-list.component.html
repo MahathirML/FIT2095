@@ -1,1 +1,32 @@
-<p>driver-list works!</p>
+<div class="container my-4">     
+    <table class="table table-striped table-bordered" *ngIf="drivers.length > 0; else noDrivers">
+      <thead class="thead-dark">
+        <tr>
+          <th>ID</th>
+          <th>Database ID</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Licence</th>
+          <th>Active</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let driver of drivers">
+          <td>{{ driver.driver_id }}</td>
+          <td>{{ driver._id }}</td>
+          <td>{{ driver.driver_name }}</td>
+          <td>{{ driver.driver_department }}</td>
+          <td>{{ driver.driver_licence }}</td>
+          <td>{{ driver.driver_isActive }}</td>
+          <td>{{ driver.driver_createdAt | date:'short' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <!-- Display this if there are no drivers -->
+    <ng-template #noDrivers>
+      <p>No drivers available</p>
+    </ng-template>
+  </div>
+  
