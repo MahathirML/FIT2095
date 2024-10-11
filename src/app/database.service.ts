@@ -48,12 +48,18 @@ export class DatabaseService {
 
   // Delete a package by ID
   deletePackage(packageId: string) {
-    return this.http.delete(API_URL + `/packages/delete/${packageId}`, httpOptions);
-  }
+    return this.http.delete(API_URL + `/packages/delete/${packageId}`, {
+      headers: httpOptions.headers
+    });
+  }  
 
   // Update package destination
   updatePackageDestination(pkg: any) {
     return this.http.put(API_URL + '/packages/update', pkg, httpOptions);
+  }
+
+  getStats() {
+    return this.http.get(API_URL + '/stats', httpOptions);
   }
   }
 

@@ -1,1 +1,54 @@
-<p>package-add works!</p>
+<div class="album py-5">
+    <div class="container">
+      <div class="row d-flex justify-content-center">
+        <div class="col-sm-8 col-md-6">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h3 class="text-center my-2">Submit Package Form</h3>
+              <form (ngSubmit)="onSubmit()" #packageForm="ngForm">
+                <div class="mb-3">
+                  <label for="package_title" class="form-label">Package Title</label>
+                  <input type="text" name="package_title" [(ngModel)]="package.package_title" class="form-control" id="package_title" placeholder="Enter package title" required />
+                </div>
+  
+                <div class="mb-3">
+                  <label for="package_weight" class="form-label">Weight</label>
+                  <input type="text" name="package_weight" [(ngModel)]="package.package_weight" class="form-control" id="package_weight" placeholder="Enter package weight" required />
+                </div>
+  
+                <div class="mb-3">
+                  <label for="package_destination" class="form-label">Destination</label>
+                  <input type="text" name="package_destination" [(ngModel)]="package.package_destination" class="form-control" id="package_destination" placeholder="Enter destination" required />
+                </div>
+  
+                <div class="mb-3">
+                  <label for="description" class="form-label">Description</label>
+                  <textarea name="description" [(ngModel)]="package.description" class="form-control" id="description" placeholder="Enter description"></textarea>
+                </div>
+  
+                <div class="mb-3">
+                  <label for="isAllocated" class="form-label">Allocated</label>
+                  <select name="isAllocated" [(ngModel)]="package.isAllocated" class="form-select" id="isAllocated">
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                  </select>
+                </div>
+  
+                <div class="mb-3">
+                  <label for="driver_id" class="form-label">Select Driver</label>
+                  <select name="driver_id" [(ngModel)]="package.driver_id" class="form-select" id="driver_id">
+                    <option *ngFor="let driver of drivers" [value]="driver._id">
+                      {{ driver.driver_id }}: {{ driver.driver_name }}
+                    </option>
+                  </select>
+                </div>
+  
+                <button class="btn btn-primary w-100" type="submit">Submit Form</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

@@ -1,1 +1,37 @@
-<p>stats works!</p>
+<div class="container my-4">
+    <h2 class="text-center mb-4">CRUD Operations Stats</h2>
+  
+    <!-- Check if stats data is available -->
+    <table *ngIf="stats" class="table table-striped table-bordered">
+      <thead class="thead-dark">
+        <tr>
+          <th>Operation</th>
+          <th>Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Create</td>
+          <td>{{ stats.createCount }}</td>
+        </tr>
+        <tr>
+          <td>Retrieve</td>
+          <td>{{ stats.retrieveCount }}</td>
+        </tr>
+        <tr>
+          <td>Update</td>
+          <td>{{ stats.updateCount }}</td>
+        </tr>
+        <tr>
+          <td>Delete</td>
+          <td>{{ stats.deleteCount }}</td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <!-- Show loading message or empty state if no data -->
+    <div *ngIf="!stats" class="text-center">
+      <p>Loading stats...</p>
+    </div>
+  </div>
+  

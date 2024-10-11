@@ -2,6 +2,7 @@ const constants = require("../models/constants"); // Importing constants
 const Package = require("../models/Package"); // Mongoose Package model
 const Driver = require("../models/Driver"); // Mongoose Driver model
 const path = require("path");
+const {getStats} = require("./statsController")
 
 // Importing stats functions from statsController.js
 const statsController = require("./statsController");
@@ -104,13 +105,14 @@ module.exports = {
 
     addPackage: async function(req, res) {
         try {
-            const { package_title, package_weight, package_destination, isAllocated, driver_id } = req.body;
+            const { package_title, package_weight, package_destination, description, isAllocated, driver_id } = req.body;
 
             // Create a new Package instance
             const newPackage = new Package({
                 package_title,
                 package_weight,
                 package_destination,
+                description,
                 isAllocated,
                 driver_id
             });
@@ -192,11 +194,11 @@ module.exports = {
     // h. Update Package Destination by ID
     updatePackageDestination: async function(req, res) {
         try {
-            const { package_id, package_destination } = req.body;  // Get package ID and new destination from request body
+            const { _id, package_destination } = req.body;  // Get package ID and new destination from request body
 
             // Find the package by ID and update the destination
             const updatedPackage = await Package.findByIdAndUpdate(
-                package_id,
+                _id,
                 { package_destination },  // Update the destination
                 { new: true, runValidators: true }  // Return the updated document and run validators
             );
@@ -216,5 +218,16 @@ module.exports = {
         } catch (err) {
             res.status(500).json({ message: "Error updating package", error: err });
         }
-    }
+    },
+    getStats: async function(req, res) {
+        try {
+            const stats = await getStats();  // Fetch stats asynchronously
+            
+            // Respond with the stats data as JSON
+            res.status(200).json({ stats });
+        } catch (err) {
+            console.error("Error fetching stats:", err);
+            res.status(500).json({ message: "Error fetching stats", error: err });
+        }
+    },
 };
