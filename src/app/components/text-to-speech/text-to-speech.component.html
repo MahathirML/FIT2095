@@ -1,0 +1,40 @@
+<div class="container my-4">
+    <h2 class="text-center mb-4">Text to Speech</h2>
+    <p class="text-center">This page allows you to convert a driver's license number to speech using Google Text-to-Speech and play the generated audio file.</p>
+  
+    <!-- Table displaying all drivers -->
+    <table class="table table-striped table-bordered table-hover" *ngIf="drivers.length > 0; else noDrivers">
+      <thead class="thead-dark">
+        <tr>
+          <th scope="col">Driver ID</th>
+          <th scope="col">Driver Name</th>
+          <th scope="col">Driver License</th>
+          <th scope="col">Text-to-Speech</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let driver of drivers">
+          <td>{{ driver.driver_id }}</td>
+          <td>{{ driver.driver_name }}</td>
+          <td>{{ driver.driver_licence }}</td>
+          <td>
+            <button class="btn btn-primary btn-sm" (click)="convertToSpeech(driver.driver_licence)">
+              Convert to Speech
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <!-- Message to show when no drivers are available -->
+    <ng-template #noDrivers>
+      <p class="text-warning">No drivers available.</p>
+    </ng-template>
+  
+    <!-- Audio player to play the MP3 file -->
+    <div *ngIf="audioSrc" class="mt-4">
+      <h4>Text-to-Speech Result:</h4>
+      <audio controls [src]="audioSrc"></audio>
+    </div>
+  </div>
+  
