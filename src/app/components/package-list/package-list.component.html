@@ -1,4 +1,5 @@
 <div class="container my-4">
+    <h2 class="text-center mb-4">Package List</h2>
   
     <!-- Display table if packages exist, otherwise show 'No packages available' -->
     <table class="table table-striped table-bordered" *ngIf="packages.length > 0; else noPackages">
@@ -13,19 +14,25 @@
           <th>Allocated</th>
           <th>Driver ID</th>
           <th>Created At</th>
+          <th>Driver Details</th> <!-- New column for the button -->
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let package of packages">
           <td>{{ package.package_id }}</td>
           <td>{{ package._id }}</td>
-          <td>{{ package.package_title }}</td>
-          <td>{{ package.package_weight }}</td>
+          <td>{{ package.package_title}}</td>
+          <td>{{ package.package_weight | weightToGrams}}</td>
           <td>{{ package.package_destination }}</td>
           <td>{{ package.description }}</td>
           <td>{{ package.isAllocated ? 'Yes' : 'No' }}</td>
-          <td>{{ package.driver_id._id }}</td>
+          <td>{{ package.driver_id ? package.driver_id._id : 'N/A' }}</td>
           <td>{{ package.createdAt | date:'short' }}</td>
+          <td>
+            <button class="btn btn-primary btn-sm" (click)="viewDriver(package.driver_id)">
+              View Driver
+            </button>
+          </td>
         </tr>
       </tbody>
     </table>
@@ -34,5 +41,30 @@
     <ng-template #noPackages>
       <p>No packages available</p>
     </ng-template>
+  
+    <!-- Driver details section (only shown when a driver is loaded) -->
+    <div class="my-4" *ngIf="selectedDriver">
+      <h3>Driver Details</h3>
+      <table class="table table-striped table-bordered">
+        <thead class="thead-dark">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Licence</th>
+            <th>Active</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ selectedDriver.driver_id }}</td>
+            <td>{{ selectedDriver.driver_name }}</td>
+            <td>{{ selectedDriver.driver_department }}</td>
+            <td>{{ selectedDriver.driver_licence }}</td>
+            <td>{{ selectedDriver.driver_isActive ? 'Yes' : 'No' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
   
