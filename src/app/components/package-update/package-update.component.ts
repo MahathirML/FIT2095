@@ -42,12 +42,10 @@ export class PackageUpdateComponent implements OnInit {
     this.databaseService.updatePackageDestination(this.package).subscribe(
       (response) => {
         console.log('Package updated successfully!', response);
-        alert('Package updated successfully!');
-        this.router.navigate(['/packages']);  // Redirect to list packages after successful update
-      },
+        this.router.navigate(['/packages']);      },
       (error) => {
-        console.error('Error updating package!', error);
-        alert('Error updating package!');
+        console.error('Error updating package!', this.package, error);
+        this.router.navigate(['/invalid-data']);
       }
     );
   }

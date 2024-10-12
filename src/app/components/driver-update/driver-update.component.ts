@@ -43,12 +43,10 @@ export class DriverUpdateComponent implements OnInit {
     this.databaseService.updateDriver(this.driver).subscribe(
       (response) => {
         console.log('Driver updated successfully!', response);
-        alert('Driver updated successfully!');
-        this.router.navigate(['/drivers']);  // Redirect to list drivers after successful update
-      },
+        this.router.navigate(['/drivers']);      },
       (error) => {
-        console.error('Error updating driver!', error);
-        alert('Error updating driver!');
+        console.error('Error updating driver!', this.driver, error);
+        this.router.navigate(['/invalid-data']);
       }
     );
   }
