@@ -33,6 +33,14 @@ admin.initializeApp({
 });
 const db = admin.firestore();
 
+const session = require('express-session');
+
+app.use(session({
+  secret: 'MahathirFIT2095SecretKey',  // Use a strong secret
+  resave: false,
+  saveUninitialized: true
+}));
+
 // Mongoose setup
 const url = "mongodb://127.0.0.1:27017/mahathirA3"; //localhost
 

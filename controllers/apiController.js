@@ -252,5 +252,4 @@ module.exports = {
           res.status(500).json({ message: 'Error fetching driver details', error: err });
         }
       }
-           
 };
