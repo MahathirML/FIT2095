@@ -12,6 +12,7 @@ import { PackageUpdateComponent } from './components/package-update/package-upda
 import { StatsComponent } from './components/stats/stats.component';
 import { PageNotFoundComponent } from './components/page-not-found/page-not-found.component';
 import { InvalidDataComponent } from './components/invalid-data/invalid-data.component';
+import { TranslateDescriptionComponent } from './components/translate-description/translate-description.component';
 
 export const routes: Routes = [
   { path: 'drivers', component: DriverListComponent }, // GET /
@@ -25,6 +26,8 @@ export const routes: Routes = [
   { path: 'packages/update', component: PackageUpdateComponent }, // New route for updating packages
 
   {path: 'stats', component: StatsComponent},
+
+  {path: 'translate-description', component: TranslateDescriptionComponent},
 
   {path: 'invalid-data', component: InvalidDataComponent},
   {path: '', component: PageNotFoundComponent}

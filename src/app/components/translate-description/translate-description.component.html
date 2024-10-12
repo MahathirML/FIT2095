@@ -1,0 +1,58 @@
+<div class="container my-4">
+    <!-- Language selection dropdown -->
+    <div class="row mb-4">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="languages" class="form-label text-center d-block">Select Target Language</label>
+                <select
+                  [(ngModel)]="selectedLanguage"
+                  class="form-select"
+                  id="languages"
+                >
+                  <option *ngFor="let language of languages" [value]="language">{{ getLanguageName(language) }}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+  
+    <!-- Display table if packages exist, otherwise show 'No packages available' -->
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered table-hover" *ngIf="packages.length > 0; else noPackages">
+        <thead class="thead-dark">
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Package Title</th> <!-- New column for package_title -->
+            <th scope="col">Description</th>
+            <th scope="col">Translate</th> <!-- Column for the translate button -->
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let pkg of packages">
+            <td>{{ pkg._id }}</td> 
+            <td>{{ pkg.package_title}}</td> <!-- Display package title -->
+            <td>{{ pkg.description}}</td>
+            <td>
+              <button class="btn btn-primary btn-sm" (click)="translateDescription(pkg.description)">
+                Translate
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <!-- Message to show when no packages are available -->
+    <ng-template #noPackages>
+      <p class="text-warning">No packages available.</p>
+    </ng-template>
+  
+    <!-- Display the translated result -->
+    <div *ngIf="translationResult" class="mt-4">
+      <h3>Translated Description:</h3>
+      <div class="alert alert-info">
+        {{ translationResult }}
+      </div>
+    </div>
+  </div>
+  
