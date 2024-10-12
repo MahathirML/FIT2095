@@ -15,24 +15,35 @@ import { InvalidDataComponent } from './components/invalid-data/invalid-data.com
 import { TranslateDescriptionComponent } from './components/translate-description/translate-description.component';
 import { TextToSpeechComponent } from './components/text-to-speech/text-to-speech.component';
 import { AiComponent } from './components/ai/ai.component';
+import { SignupComponent } from './components/signup/signup.component';
+import { LoginComponent } from './components/login/login.component';
+import { AuthGuard } from './auth.guard';
+import { DashboardComponent } from './dashboard/dashboard.component';
 
 export const routes: Routes = [
-  { path: 'drivers', component: DriverListComponent }, // GET /
-  { path: 'drivers/add', component: DriverAddComponent }, // GET /add
-  { path: 'drivers/delete', component: DriverDeleteComponent }, // GET /delete
-  { path: 'drivers/update', component: DriverUpdateComponent }, // GET /update (optional based on your structure)
+    { path: 'signup', component: SignupComponent },
+    { path: 'login', component: LoginComponent },
 
-  { path: 'packages', component: PackageListComponent }, // GET /
-  { path: 'packages/add', component: PackageAddComponent }, // GET /add
-  { path: 'packages/delete', component: PackageDeleteComponent }, // GET /delete
-  { path: 'packages/update', component: PackageUpdateComponent }, // New route for updating packages
+    { path: '', component: DashboardComponent, canActivate: [AuthGuard] },  // Redirect root to login
 
-  {path: 'stats', component: StatsComponent},
-
-  {path: 'translate-description', component: TranslateDescriptionComponent},
-  {path: 'text-to-speech', component: TextToSpeechComponent},
-  {path: 'ai', component: AiComponent},
-
-  {path: 'invalid-data', component: InvalidDataComponent},
-  {path: '', component: PageNotFoundComponent}
+    { path: 'drivers', component: DriverListComponent, canActivate: [AuthGuard] }, // Protected
+    { path: 'drivers/add', component: DriverAddComponent, canActivate: [AuthGuard] }, // Protected
+    { path: 'drivers/delete', component: DriverDeleteComponent, canActivate: [AuthGuard] }, // Protected
+    { path: 'drivers/update', component: DriverUpdateComponent, canActivate: [AuthGuard] }, // Protected (optional based on your structure)
+  
+    // Packages routes
+    { path: 'packages', component: PackageListComponent, canActivate: [AuthGuard] }, // Protected
+    { path: 'packages/add', component: PackageAddComponent, canActivate: [AuthGuard] }, // Protected
+    { path: 'packages/delete', component: PackageDeleteComponent, canActivate: [AuthGuard] }, // Protected
+    { path: 'packages/update', component: PackageUpdateComponent, canActivate: [AuthGuard] }, // Protected
+  
+    // Other components routes
+    { path: 'stats', component: StatsComponent, canActivate: [AuthGuard] }, // Protected
+    { path: 'translate-description', component: TranslateDescriptionComponent, canActivate: [AuthGuard] }, // Protected
+    { path: 'text-to-speech', component: TextToSpeechComponent, canActivate: [AuthGuard] }, // Protected
+    { path: 'ai', component: AiComponent, canActivate: [AuthGuard] }, // Protected
+    { path: 'invalid-data', component: InvalidDataComponent, canActivate: [AuthGuard] }, // Protected
+  
+    // Handle unknown paths
+    { path: '**', component: PageNotFoundComponent },  // Page not found
 ];

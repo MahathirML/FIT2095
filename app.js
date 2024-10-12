@@ -78,6 +78,72 @@ app.get(API_PREFIX + "/stats", apiController.getStats);
 app.get(API_PREFIX + '/packages/by-driver/:driverId', apiController.getPackagesByDriverId);
 app.get(API_PREFIX + '/drivers/:driverId', apiController.getDriverByPackageId);
 
+
+app.post(API_PREFIX + '/signup', async (req, res) => {
+  const { username, password, confirmPassword } = req.body;
+
+  // Validate user input
+  if (!/^[a-zA-Z0-9]{6,}$/.test(username) || password.length < 5 || password.length > 10 || password !== confirmPassword) {
+    return res.json({ status: 'Invalid data' });
+  }
+
+  // Check if the user already exists
+  const userRef = db.collection('FIT2095Users').doc(username);
+  const doc = await userRef.get();
+  if (doc.exists) {
+    return res.json({ status: 'User already exists' });
+  }
+
+  // Save the new user in Firebase
+  await db.collection('FIT2095Users').doc(username).set({ username, password });
+  res.json({ status: 'Signup successful' });
+});
+
+// Login route
+app.post(API_PREFIX + '/login', async (req, res) => {
+  const { username, password } = req.body;
+
+  // Check if the user exists in the database
+  const userRef = db.collection('FIT2095Users').doc(username);
+  const doc = await userRef.get();
+  if (!doc.exists || doc.data().password !== password) {
+    return res.json({ status: 'Invalid username or password' });
+  }
+
+  // Save the user session
+  req.session.user = { username };
+  res.json({ status: 'Login successful' });
+});
+
+// Logout route
+app.post(API_PREFIX + '/logout', (req, res) => {
+  // Destroy the user session
+  req.session.destroy((err) => {
+    if (err) {
+      return res.status(500).json({ status: 'Failed to logout' });
+    }
+
+    // Clear the session cookie
+    res.clearCookie('connect.sid');  // Clear the session ID cookie to ensure logout
+
+    return res.json({ status: 'Logout successful' });
+  });
+});
+
+// Middleware to check if the user is authenticated
+function isAuthenticated(req, res, next) {
+  if (req.session.user) {
+    next();
+  } else {
+    res.redirect(API_PREFIX + '/login');
+  }
+}
+
+// Protecting routes, redirecting to login if not authenticated
+app.get(API_PREFIX + '/protected-route', isAuthenticated, (req, res) => {
+  res.json({ message: 'You have accessed a protected route' });
+});
+
 // Google Translate setup (make sure you have Google Cloud credentials)
 const translate = new Translate();
 const textToSpeechClient = new TextToSpeechClient(); // Google Text-to-Speech client
