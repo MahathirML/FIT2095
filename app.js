@@ -78,20 +78,8 @@ const {GoogleGenerativeAI} = require("@google/generative-ai")
 
 const GEMINI_API_KEY = "AIzaSyDvZd2-5WsTiUhlhnl3OwVjLfIxRvYDqgI";
 
-const googleAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-const geminiConfig = {
-  temperature: 0.9,
-  topP: 1,
-  topK: 1,
-  maxOutputTokens: 4096,
-};
-
-const geminiModel = googleAI.getGenerativeModel({
-  model: "gemini-pro",
-  geminiConfig,
-});
-
-const result = await geminiModel.generateContent(`What is the capital of Australia?`);
+const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
+const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
 // Serve static files (like audio files) from the public directory
 app.use('/audio', express.static(path.join(__dirname, 'public/audio')));
@@ -143,27 +131,16 @@ io.on("connection", (socket) => {
       const { destination } = data;
       const origin = 'Melbourne';
   
-      try {
-        // Use Google Generative AI (Gemini) to calculate the distance
-        const geminiModel = googleAI.getGenerativeModel({
-          model: 'gemini-pro',
-          geminiConfig,
-        });
-  
+      try {  
         // Generate AI response for the distance between Melbourne and the destination
-        const prompt = `What is the distance between ${origin} and ${destination}?`;
-        const result = await geminiModel.generateContent(prompt);
-  
-        // Extract the response from AI
-        const aiResponse = result.content;  // Assuming the response is in the content field
-        console.log(`AI Response: ${aiResponse}`);
-  
-        // Send the result back to the frontend
-        socket.emit('distanceResult', { destination, distance: aiResponse });
+        const prompt = `What is the distance between ${origin} and ${destination}? Give me the answer in km and in a sentence. Don't use formatting.`;
+        const result = await model.generateContent(prompt);
+        console.log(result.response.text());
+        socket.emit("distanceResult", { distance: result.response.text() });
       } catch (error) {
-        console.error('Error generating distance:', error);
-        socket.emit('distanceError', { error: 'Failed to calculate distance.' });
+        socket.emit("distanceResult", { distance: "Who knows. I sure don't." });
       }
+
     });
     // Handle client disconnect
     socket.on("disconnect", () => {
