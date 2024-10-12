@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';  // Import CommonModule for *ngFor
 import { FormsModule } from '@angular/forms';
 import { DatabaseService } from '../../database.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-package-add',
@@ -22,7 +23,7 @@ export class PackageAddComponent implements OnInit {
 
   drivers: any[] = [];  // Array to hold the list of drivers
 
-  constructor(private databaseService: DatabaseService) {}
+  constructor(private databaseService: DatabaseService, private router: Router) {}
 
   ngOnInit() {
     this.loadDrivers();  // Fetch drivers on component initialization
@@ -45,25 +46,11 @@ export class PackageAddComponent implements OnInit {
     this.databaseService.addPackage(this.package).subscribe(
       (response) => {
         console.log('Package added successfully!', response);
-        alert('Package added successfully!');
-        this.resetForm();  // Optionally reset the form after submission
-      },
+        this.router.navigate(['/packages']);      },
       (error) => {
         console.error('Error adding package!', this.package, error);
-        alert('Error adding package!');
+        this.router.navigate(['/invalid-data']);
       }
     );
-  }
-
-  // Optionally reset the form fields
-  resetForm() {
-    this.package = {
-      package_title: '',
-      package_weight: '',
-      package_destination: '',
-      description: '',
-      isAllocated: 'true',
-      driver_id: ''
-    };
   }
 }

@@ -36,7 +36,6 @@ export class DriverDeleteComponent {
     if (confirm('Are you sure you want to delete this driver?')) {
       this.databaseService.deleteDriver(driverId).subscribe(
         () => {
-          alert('Driver deleted successfully');
           this.router.navigate(['/drivers']);  // Redirect to list-drivers after deletion
         },
         (error) => {

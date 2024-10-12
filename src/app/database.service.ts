@@ -61,5 +61,15 @@ export class DatabaseService {
   getStats() {
     return this.http.get(API_URL + '/stats', httpOptions);
   }
+
+getPackagesByDriverId(driverId: string) {
+  return this.http.get(API_URL + `/packages/by-driver/${driverId}`, httpOptions);
+}
+
+getDriverById(driverId: string) {
+  return this.http.get(API_URL + `/drivers/${driverId}`, httpOptions);
+}
+
+
   }
 

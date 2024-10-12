@@ -64,6 +64,9 @@ app.put(API_PREFIX + "/packages/update", apiController.updatePackageDestination)
 
 app.get(API_PREFIX + "/stats", apiController.getStats);
 
+app.get(API_PREFIX + '/packages/by-driver/:driverId', apiController.getPackagesByDriverId)
+app.get(API_PREFIX + '/drivers/:driverId', apiController.getDriverByPackageId)
+
 // app.get(API_PREFIX + "/stats")
 
 

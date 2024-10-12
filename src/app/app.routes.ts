@@ -10,6 +10,8 @@ import { PackageAddComponent } from './components/package-add/package-add.compon
 import { PackageDeleteComponent } from './components/package-delete/package-delete.component';
 import { PackageUpdateComponent } from './components/package-update/package-update.component'; // Add this import
 import { StatsComponent } from './components/stats/stats.component';
+import { PageNotFoundComponent } from './components/page-not-found/page-not-found.component';
+import { InvalidDataComponent } from './components/invalid-data/invalid-data.component';
 
 export const routes: Routes = [
   { path: 'drivers', component: DriverListComponent }, // GET /
@@ -22,5 +24,8 @@ export const routes: Routes = [
   { path: 'packages/delete', component: PackageDeleteComponent }, // GET /delete
   { path: 'packages/update', component: PackageUpdateComponent }, // New route for updating packages
 
-  {path: 'stats', component: StatsComponent}
+  {path: 'stats', component: StatsComponent},
+
+  {path: 'invalid-data', component: InvalidDataComponent},
+  {path: '', component: PageNotFoundComponent}
 ];

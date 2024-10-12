@@ -35,7 +35,8 @@ const driverSchema = new mongoose.Schema({
     driver_licence: {
         type: String,
         required: [true, 'Driver license is required'],
-        length: [5, 'Driver license must be exactly 5 characters long'],
+        minlength: [5, 'Driver license must be exactly 5 characters long'],
+        maxlength: [5, 'Driver license must be exactly 5 characters long'],
         match: [/^[A-Za-z0-9]+$/, 'Package destination must contain only alphanumeric characters']
     },
     driver_isActive: {

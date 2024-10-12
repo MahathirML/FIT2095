@@ -230,4 +230,27 @@ module.exports = {
             res.status(500).json({ message: "Error fetching stats", error: err });
         }
     },
+    getPackagesByDriverId: async function (req, res) {
+        try {
+          const driverId = req.params.driverId;
+          const packages = await Package.find({ driver_id: driverId });
+          res.status(200).json(packages);
+        } catch (err) {
+          res.status(500).json({ message: 'Error fetching packages', error: err });
+        }
+      },
+
+    getDriverByPackageId: async function (req, res) {
+        try {
+          const driverId = req.params.driverId;
+          const driver = await Driver.findById(driverId);
+          if (!driver) {
+            return res.status(404).json({ message: 'Driver not found' });
+          }
+          res.status(200).json(driver);
+        } catch (err) {
+          res.status(500).json({ message: 'Error fetching driver details', error: err });
+        }
+      }
+           
 };

@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatabaseService } from '../../database.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-driver-add',
@@ -18,7 +19,7 @@ export class DriverAddComponent {
     driver_isActive: 'true'  // Default value
   };
 
-  constructor(private databaseService: DatabaseService) { }
+  constructor(private databaseService: DatabaseService, private router: Router) { }
 
   // Method to handle form submission
   onSubmit() {
@@ -26,11 +27,11 @@ export class DriverAddComponent {
     this.databaseService.addDriver(this.driver).subscribe(
       (response) => {
         console.log('Driver added successfully!', response);
-        alert('Driver added successfully!');
+        this.router.navigate(['/drivers']);  // Redirect to list-drivers after deletion
       },
       (error) => {
         console.error('Error adding driver!', error);
-        alert('Error adding driver!');
+        this.router.navigate(['/invalid-data']);
       }
     );
     }
