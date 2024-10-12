@@ -13,6 +13,8 @@ import { StatsComponent } from './components/stats/stats.component';
 import { PageNotFoundComponent } from './components/page-not-found/page-not-found.component';
 import { InvalidDataComponent } from './components/invalid-data/invalid-data.component';
 import { TranslateDescriptionComponent } from './components/translate-description/translate-description.component';
+import { TextToSpeechComponent } from './components/text-to-speech/text-to-speech.component';
+import { AiComponent } from './components/ai/ai.component';
 
 export const routes: Routes = [
   { path: 'drivers', component: DriverListComponent }, // GET /
@@ -28,6 +30,8 @@ export const routes: Routes = [
   {path: 'stats', component: StatsComponent},
 
   {path: 'translate-description', component: TranslateDescriptionComponent},
+  {path: 'text-to-speech', component: TextToSpeechComponent},
+  {path: 'ai', component: AiComponent},
 
   {path: 'invalid-data', component: InvalidDataComponent},
   {path: '', component: PageNotFoundComponent}
