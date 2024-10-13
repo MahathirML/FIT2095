@@ -19,6 +19,11 @@ export class LoginComponent {
   constructor(private authService: AuthService, private router: Router) { }
 
   onLogin(): void {
+    // console.log('test', this.username, this.password)
+    if (this.username.trim() === '' || this.password.trim() === '') {
+      this.message = 'Username and password are required';
+      return;
+    } else {
     this.authService.login(this.username, this.password).subscribe(
       (response: any) => {
         if (response.status === 'Login successful') {
@@ -32,5 +37,5 @@ export class LoginComponent {
         this.message = 'Login failed';
       }
     );
-  }
+  }}
 }

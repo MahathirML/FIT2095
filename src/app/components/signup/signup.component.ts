@@ -20,6 +20,10 @@ export class SignupComponent {
   constructor(private authService: AuthService, private router: Router) { }
 
   onSignup(): void {
+    if (this.username.trim() === '' || this.password.trim() === '' || this.confirmPassword.trim() === '') {
+      this.message = 'Username and passwords are required';
+      return;
+    } else {
     this.authService.signup(this.username, this.password, this.confirmPassword).subscribe(
       (response: any) => {
         if (response.status === 'Signup successful') {
@@ -32,5 +36,5 @@ export class SignupComponent {
         this.message = 'Signup failed';
       }
     );
-  }
+  }}
 }
