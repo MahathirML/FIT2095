@@ -42,8 +42,8 @@ app.use(session({
 }));
 
 // Mongoose setup
-const url = "mongodb://127.0.0.1:27017/mahathirA3"; //localhost
-// const url = "mongodb://10.192.0.5:27017/mahathirA2"; //VM
+// const url = "mongodb://127.0.0.1:27017/mahathirA3"; //localhost
+const url = "mongodb://10.192.0.5:27017/mahathirA2"; //VM
 
 async function connectDB(url) {
     await mongoose.connect(url);
