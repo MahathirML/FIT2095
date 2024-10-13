@@ -43,6 +43,7 @@ app.use(session({
 
 // Mongoose setup
 const url = "mongodb://127.0.0.1:27017/mahathirA3"; //localhost
+// const url = "mongodb://10.192.0.5:27017/mahathirA2"; //VM
 
 async function connectDB(url) {
     await mongoose.connect(url);
@@ -209,7 +210,7 @@ io.on("connection", (socket) => {
         // Generate AI response for the distance between Melbourne and the destination
         const prompt = `What is the distance between ${origin} and ${destination}? Give me the answer in km and in a sentence. Don't use formatting.`;
         const result = await model.generateContent(prompt);
-        console.log(result.response.text());
+        // console.log(result.response.text());
         socket.emit("distanceResult", { distance: result.response.text() });
       } catch (error) {
         socket.emit("distanceResult", { distance: "Who knows. I sure don't." });
