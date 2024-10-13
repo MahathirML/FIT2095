@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { io } from 'socket.io-client';
 import { DatabaseService } from '../../database.service'; // Import your database service
+import { SOCKET_IO_URL } from '../../../../models/constants';
 
 @Component({
   selector: 'app-translate-description',
@@ -20,7 +21,7 @@ export class TranslateDescriptionComponent implements OnInit {
   translationResult = '';
 
   constructor(private databaseService: DatabaseService) {
-    this.socket = io('http://34.129.150.12:8080');  // Connect to the Socket.io server
+    this.socket = io(SOCKET_IO_URL);  // Connect to the Socket.io server
   }
 
   ngOnInit(): void {
@@ -72,7 +73,7 @@ export class TranslateDescriptionComponent implements OnInit {
       'ar': 'Arabic'
     };
   
-    // Return the language name or a fallback if the code is not found
+    // Return the language name
     return languageMap[languageCode];
   }
   

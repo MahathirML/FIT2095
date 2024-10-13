@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { API_URL } from '../../models/constants';
 
-const API_URL = '/33348162/Mahathir/api'
 
 @Injectable({
   providedIn: 'root'

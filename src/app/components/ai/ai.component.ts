@@ -3,6 +3,7 @@ import { io } from 'socket.io-client';
 import { DatabaseService } from '../../database.service'; // Import the database service
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { SOCKET_IO_URL } from '../../../../models/constants';
 
 @Component({
   selector: 'app-ai',
@@ -17,7 +18,7 @@ export class AiComponent implements OnInit {
   distanceResult: string = '';
 
   constructor(private databaseService: DatabaseService) {
-    this.socket = io('http://34.129.150.12:8080');  // Ensure your backend is running on this port
+    this.socket = io(SOCKET_IO_URL);  // Ensure your backend is running on this port
   }
 
   ngOnInit(): void {

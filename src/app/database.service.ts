@@ -1,10 +1,10 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { API_URL } from '../../models/constants';
 
 const httpOptions = {
   headers: new HttpHeaders({"Content-Type": "application/json"})
 }
-const API_URL = '/33348162/Mahathir/api'
 
 @Injectable({
   providedIn: 'root'
@@ -26,7 +26,7 @@ export class DatabaseService {
   deleteDriver(driverId: string) {
     return this.http.delete(API_URL + '/drivers/delete', {
       headers: httpOptions.headers,
-      body: { _id: driverId }  // Sending driverId as _id to match the API
+      body: { _id: driverId } 
     });
   }
 

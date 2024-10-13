@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { io } from 'socket.io-client';
 import { DatabaseService } from '../../database.service';  // Assuming you're fetching drivers from a service
 import { CommonModule } from '@angular/common';
+import { SOCKET_IO_URL } from '../../../../models/constants';
 
 @Component({
   selector: 'app-text-to-speech',
@@ -16,7 +17,7 @@ export class TextToSpeechComponent implements OnInit {
   audioSrc: string = ''; // To store the MP3 file URL
 
   constructor(private databaseService: DatabaseService) {
-    this.socket = io('http://34.129.150.12:8080');  // Connect to the Socket.io server
+    this.socket = io(SOCKET_IO_URL);  // Connect to the Socket.io server
   }
 
   ngOnInit(): void {
@@ -24,7 +25,7 @@ export class TextToSpeechComponent implements OnInit {
 
     // Listen for the text-to-speech audio response from the server
     this.socket.on('textToSpeechResult', (data: any) => {
-      const backendUrl = 'http://34.129.150.12:8080'; // Backend URL
+      const backendUrl = SOCKET_IO_URL; // Backend URL
       const mp3Url = `${backendUrl}${data.mp3Url}`; // Full URL to MP3 file
       console.log('Received MP3 file URL:', mp3Url);
       this.audioSrc = mp3Url; // Store the URL for the audio player
