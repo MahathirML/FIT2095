@@ -145,7 +145,7 @@ app.get(API_PREFIX + '/protected-route', isAuthenticated, (req, res) => {
   res.json({ message: 'You have accessed a protected route' });
 });
 
-// Google Translate setup (make sure you have Google Cloud credentials)
+// Google Translate setup 
 const translate = new Translate();
 const textToSpeechClient = new TextToSpeechClient(); // Google Text-to-Speech client
 
