@@ -7,11 +7,11 @@ const { Translate } = require("@google-cloud/translate").v2;
 const { TextToSpeechClient } = require('@google-cloud/text-to-speech'); // Google Text-to-Speech
 const fs = require('fs');
 const util = require('util');
-const http = require("http");
 
 const app = express();
 
 // Set up HTTP server with Socket.io
+const http = require("http");
 const server = http.createServer(app);
 const socketIo = require("socket.io");
 

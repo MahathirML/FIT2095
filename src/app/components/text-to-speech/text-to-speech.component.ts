@@ -16,7 +16,7 @@ export class TextToSpeechComponent implements OnInit {
   audioSrc: string = ''; // To store the MP3 file URL
 
   constructor(private databaseService: DatabaseService) {
-    this.socket = io('http://localhost:8080');  // Connect to the Socket.io server
+    this.socket = io('http://34.129.150.12:8080');  // Connect to the Socket.io server
   }
 
   ngOnInit(): void {
@@ -24,7 +24,7 @@ export class TextToSpeechComponent implements OnInit {
 
     // Listen for the text-to-speech audio response from the server
     this.socket.on('textToSpeechResult', (data: any) => {
-      const backendUrl = 'http://localhost:8080'; // Backend URL
+      const backendUrl = 'http://34.129.150.12:8080'; // Backend URL
       const mp3Url = `${backendUrl}${data.mp3Url}`; // Full URL to MP3 file
       console.log('Received MP3 file URL:', mp3Url);
       this.audioSrc = mp3Url; // Store the URL for the audio player
