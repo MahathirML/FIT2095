@@ -54,7 +54,7 @@ connectDB(url)
     .then(console.log)
     .catch((err) => console.log(err));
 
-app.use(express.static(path.join(__dirname, 'dist/a3')));
+app.use(express.static(path.join(__dirname, 'dist/a3/browser')));
 
 // Constants and controllers
 const apiController = require("./controllers/apiController");
@@ -228,3 +228,5 @@ const PORT = 8080;
 server.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
+
+
