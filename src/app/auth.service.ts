@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
+const API_URL = '33348162/Mahathir/api'
+
 @Injectable({
   providedIn: 'root'
 })
@@ -19,15 +21,15 @@ export class AuthService {
   }
 
   login(username: string, password: string) {
-    return this.http.post('http://localhost:8080/33348162/Mahathir/api/login', { username, password });
+    return this.http.post(API_URL + '/login', { username, password });
   }
 
   logout(): void {
-    this.http.post('http://localhost:8080/33348162/Mahathir/api/logout', {})
+    this.http.post(API_URL + '/logout', {})
     localStorage.removeItem('user');  // Remove user info from localStorage
   }
   
   signup(username: string, password: string, confirmPassword: string) {
-    return this.http.post('http://localhost:8080/33348162/Mahathir/api/signup', { username, password, confirmPassword });
+    return this.http.post(API_URL + '/signup', { username, password, confirmPassword });
   }
 }
