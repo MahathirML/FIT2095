@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 const httpOptions = {
   headers: new HttpHeaders({"Content-Type": "application/json"})
 }
-const API_URL = '33348162/Mahathir/api'
+const API_URL = '/33348162/Mahathir/api'
 
 @Injectable({
   providedIn: 'root'
