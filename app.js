@@ -8,6 +8,8 @@ const { TextToSpeechClient } = require('@google-cloud/text-to-speech'); // Googl
 const fs = require('fs');
 const util = require('util');
 
+const { API_PREFIX, EXTERNAL_IP } = require("./models/constants");
+
 const app = express();
 
 // Set up HTTP server with Socket.io
@@ -17,9 +19,9 @@ const socketIo = require("socket.io");
 
 const io = socketIo(server, {
   cors: {
-    origin: "http://34.129.150.12",  // Allow the Angular frontend to connect
+    origin: EXTERNAL_IP,  // Allow the Angular frontend to connect
     methods: ["GET", "POST"],         // Allow only necessary methods
-    credentials: true                 // If you need to allow cookies or authentication headers
+    credentials: true                 
   }
 });
 
@@ -56,9 +58,8 @@ connectDB(url)
 
 app.use(express.static(path.join(__dirname, 'dist/a3/browser')));
 
-// Constants and controllers
+// Controllers
 const apiController = require("./controllers/apiController");
-const { API_PREFIX } = require("./models/constants");
 
 // Driver routes
 app.post(API_PREFIX + "/drivers/add", apiController.addDriver);
@@ -140,14 +141,10 @@ function isAuthenticated(req, res, next) {
   }
 }
 
-// Protecting routes, redirecting to login if not authenticated
-app.get(API_PREFIX + '/protected-route', isAuthenticated, (req, res) => {
-  res.json({ message: 'You have accessed a protected route' });
-});
-
-// Google Translate setup 
+// Google setup
+// Add other API using export GOOGLE_APPLICATION_CREDENTIALS="/fit2095" 
 const translate = new Translate();
-const textToSpeechClient = new TextToSpeechClient(); // Google Text-to-Speech client
+const textToSpeechClient = new TextToSpeechClient(); 
 
 const {GoogleGenerativeAI} = require("@google/generative-ai")
 
