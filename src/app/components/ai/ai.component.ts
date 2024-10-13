@@ -17,7 +17,7 @@ export class AiComponent implements OnInit {
   distanceResult: string = '';
 
   constructor(private databaseService: DatabaseService) {
-    this.socket = io('http://localhost:8080');  // Ensure your backend is running on this port
+    this.socket = io('http://34.129.150.12:8080');  // Ensure your backend is running on this port
   }
 
   ngOnInit(): void {

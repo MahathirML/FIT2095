@@ -17,7 +17,7 @@ const socketIo = require("socket.io");
 
 const io = socketIo(server, {
   cors: {
-    origin: "http://localhost:4200",  // Allow the Angular frontend to connect
+    origin: "http://34.129.150.12",  // Allow the Angular frontend to connect
     methods: ["GET", "POST"],         // Allow only necessary methods
     credentials: true                 // If you need to allow cookies or authentication headers
   }

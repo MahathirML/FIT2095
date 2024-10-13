@@ -20,7 +20,7 @@ export class TranslateDescriptionComponent implements OnInit {
   translationResult = '';
 
   constructor(private databaseService: DatabaseService) {
-    this.socket = io('http://localhost:8080');  // Connect to the Socket.io server
+    this.socket = io('http://34.129.150.12:8080');  // Connect to the Socket.io server
   }
 
   ngOnInit(): void {
